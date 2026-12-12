@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Oltin Klikker</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; user-select: none; }
+        body { background: #121212; color: #fff; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+        .header { padding: 15px; text-align: center; background: #1e1e1e; border-bottom: 1px solid #333; }
+        .balance { font-size: 32px; font-weight: bold; color: #ffd700; margin-top: 5px; }
+        .main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 15px; overflow-y: auto; }
+        .coin-btn { width: 180px; height: 180px; border-radius: 50%; background: radial-gradient(circle, #ffd700, #ff8c00); border: 6px solid #fff3b0; font-size: 50px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); cursor: pointer; transition: transform 0.08s; }
+        .coin-btn:active { transform: scale(0.92); }
+        .energy-box { width: 100%; max-width: 320px; margin-top: 25px; text-align: center; }
+        .bar-bg { width: 100%; height: 14px; background: #333; border-radius: 10px; overflow: hidden; margin-top: 6px; }
+        .bar-fill { height: 100%; background: #00e676; width: 100%; transition: width 0.2s; }
+        .ad-btn { margin-top: 15px; padding: 12px 20px; background: #2979ff; color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: bold; width: 100%; max-width: 320px; cursor: pointer; }
+        .section { display: none; width: 100%; max-width: 360px; }
+        .section.active { display: block; }
+        .card { background: #1e1e1e; padding: 12px; border-radius: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .card button { background: #00c853; color: #fff; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; }
+        .banner-area { background: #222; text-align: center; padding: 8px; font-size: 12px; color: #888; border-top: 1px solid #333; }
+        .nav { display: flex; background: #1e1e1e; border-top: 1px solid #333; }
+        .nav button { flex: 1; padding: 14px; background: none; border: none; color: #aaa; font-size: 14px; font-weight: bold; }
+        .nav button.active { color: #ffd700; border-top: 2px solid #ffd700; }
+        input { width: 100%; padding: 10px; margin: 8px 0; border-radius: 8px; border: 1px solid #444; background: #222; color: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div style="font-size: 13px; color: #aaa;">Sizning balansingiz:</div>
+    <div class="balance" id="balance">0</div>
+    <div style="font-size: 12px; color: #00e676;">1 000 tanga = 100 so‘m</div>
+</div>
+
+<div class="main">
+    <!-- 1. KLIKER BO'LIMI -->
+    <div id="tab-click" class="section active" style="text-align: center;">
+        <div class="coin-btn" onclick="tapCoin()">🪙</div>
+        <div class="energy-box">
+            <div>⚡ Energiya: <span id="energy-text">1000</span> / 1000</div>
+            <div class="bar-bg"><div class="bar-fill" id="energy-bar"></div></div>
+        </div>
+        <button class="ad-btn" onclick="watchAdForEnergy()">🎬 Reklama ko‘rib +1000 Energiya olish</button>
+    </div>
+
+    <!-- 2. TOPSHIRIQLAR (OBUNA) BO'LIMI -->
+    <div id="tab-tasks" class="section">
+        <h3 style="margin-bottom: 12px;">📢 Homiy kanallar (+500 tanga)</h3>
+        <div class="card">
+            <div>1-Homiy kanal<br><small style="color:#aaa;">Obuna bo‘ling</small></div>
+            <button onclick="completeTask(this, 'https://t.me', 500)">Bajarish</button>
+        </div>
+        <div class="card">
+            <div>2-Homiy kanal<br><small style="color:#aaa;">Obuna bo‘ling</small></div>
+            <button onclick="completeTask(this, 'https://t.me', 500)">Bajarish</button>
+        </div>
+    </div>
+
+    <!-- 3. PUL YECHISH BO'LIMI -->
+    <div id="tab-withdraw" class="section">
+        <h3 style="margin-bottom: 10px;">💳 Pul yechish</h3>
+        <p style="font-size: 13px; color: #aaa; margin-bottom: 10px;">Minimal yechish: 30 000 tanga (3 000 so‘m)</p>
+        <input type="text" id="wallet" placeholder="Karta yoki telefon raqamingiz">
+        <button class="ad-btn" style="background:#00c853;" onclick="withdraw()">Ariza yuborish</button>
+    </div>
+</div>
+
+<!-- PASTKI REKLAMA BANNERI JOYI -->
+<div class="banner-area" id="bottom-banner">
+    [Bu yerda RichAds / Monetag pastki banneri turadi]
+</div>
+
+<div class="nav">
+    <button class="active" onclick="switchTab('click', this)">🪙 Kliker</button>
+    <button onclick="switchTab('tasks', this)">📋 Topshiriq</button>
+    <button onclick="switchTab('withdraw', this)">💳 Yechish</button>
+</div>
+
+<script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    let coins = parseInt(localStorage.getItem('coins')) || 0;
+    let energy = parseInt(localStorage.getItem('energy')) || 1000;
+    const maxEnergy = 1000;
+
+    function updateUI() {
+        document.getElementById('balance').innerText = coins;
+        document.getElementById('energy-text').innerText = energy;
+        document.getElementById('energy-bar').style.width = (energy / maxEnergy * 100) + '%';
+        localStorage.setItem('coins', coins);
+        localStorage.setItem('energy', energy);
+    }
+
+    function tapCoin() {
+        if (energy > 0) {
+            coins += 1;
+            energy -= 1;
+            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+            updateUI();
+        } else {
+            alert("Energiya tugadi! Pastdagi tugma orqali reklama ko‘rib energiyani to‘ldiring.");
+        }
+    }
+
+    // Har 7 soniyada 1 ta energiya avtomatik to'ladi (2 soatda 1000 ta)
+    setInterval(() => {
+        if (energy < maxEnergy) {
+            energy += 1;
+            updateUI();
+        }
+    }, 7200);
+
+    function watchAdForEnergy() {
+        // Keyingi qadamda shu yerga RichAds / Monetag video kodi ulanadi
+        alert("Reklama ko‘rildi! Energiyangiz 100% to‘ldirildi.");
+        energy = maxEnergy;
+        updateUI();
+    }
+
+    function completeTask(btn, url, reward) {
+        window.open(url, '_blank');
+        btn.disabled = true;
+        btn.innerText = "Tekshirilmoqda...";
+        setTimeout(() => {
+            coins += reward;
+            btn.innerText = "✅ Olindi";
+            btn.style.background = "#555";
+            updateUI();
+        }, 4000);
+    }
+
+    function withdraw() {
+        const wallet = document.getElementById('wallet').value;
+        if (coins < 30000) {
+            alert("Minimal yechish 30 000 tanga (3 000 so‘m)!");
+            return;
+        }
+        if (!wallet) {
+            alert("Karta yoki telefon raqamingizni kiriting!");
+            return;
+        }
+        alert("Arizangiz qabul qilindi! 24 soat ichida to‘lab beriladi.");
+        coins = 0;
+        updateUI();
+    }
+
+    function switchTab(tab, el) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById('tab-' + tab).classList.add('active');
+        el.classList.add('active');
+    }
+
+    updateUI();
+</script>
+</body>
+</html>
