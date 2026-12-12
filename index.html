@@ -82,11 +82,23 @@ input{width:100%;padding:11px;margin:8px 0;border-radius:8px;border:1px solid #4
 </div>
 
 <script>
-const SCRIPT_URL = 'SHU_YERGA_GOOGLE_SCRIPT_HAVOLASI';
-const TOLOVLAR_KANALI = 'https://t.me';
+const SCRIPT_URL = 'SIZNING_EXEC_HAVOLANGIZ';
+const KANAL_NOMI = 'oltin_klikker';
+const HOMIY_1 = 'oltin_klikker';
+const HOMIY_2 = 'oltin_klikker';
+const HOMIY_3 = 'oltin_klikker';
 
 const tg = window.Telegram.WebApp;
 tg.expand();
+
+function openChannel(username) {
+    const link = 'https://' + 't.me/' + username;
+    if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(link);
+    } else {
+        window.open(link, '_blank');
+    }
+}
 
 let clickedSub = false;
 if (localStorage.getItem('sub_done') === '1') {
@@ -94,7 +106,7 @@ if (localStorage.getItem('sub_done') === '1') {
 }
 document.getElementById('goSubBtn').onclick = () => {
     clickedSub = true;
-    window.open(TOLOVLAR_KANALI);
+    openChannel(KANAL_NOMI);
 };
 document.getElementById('checkSubBtn').onclick = function() {
     if (!clickedSub) {
@@ -153,11 +165,11 @@ document.getElementById('n1').onclick = function() { tab('tab-click', this); };
 document.getElementById('n2').onclick = function() { tab('tab-tasks', this); };
 document.getElementById('n3').onclick = function() { tab('tab-withdraw', this); };
 
-document.getElementById('t1').onclick = function() { window.open('https://t.me'); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
-document.getElementById('t2').onclick = function() { window.open('https://t.me'); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
-document.getElementById('t3').onclick = function() { window.open('https://t.me'); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
+document.getElementById('t1').onclick = function() { openChannel(HOMIY_1); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
+document.getElementById('t2').onclick = function() { openChannel(HOMIY_2); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
+document.getElementById('t3').onclick = function() { openChannel(HOMIY_3); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
 
-document.getElementById('payChBtn').onclick = () => { window.open(TOLOVLAR_KANALI); };
+document.getElementById('payChBtn').onclick = () => { openChannel(KANAL_NOMI); };
 
 document.getElementById('wBtn').onclick = () => {
     const wallet = document.getElementById('wal').value;
@@ -171,7 +183,7 @@ document.getElementById('wBtn').onclick = () => {
         mode: 'no-cors',
         body: JSON.stringify({ type: 'withdraw', user: userInfo, sum: sumSom, wallet: wallet })
     }).then(() => {
-        alert('Arizangiz qabul qilindi!'); c = 0; ui();
+        alert('Arizangiz qabul qilindi! 24 soat ichida to‘lab beriladi.'); c = 0; ui();
     });
 };
 
