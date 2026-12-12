@@ -4,146 +4,111 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Oltin TapSwap</title>
-<script src="https://telegram.org"></script>
-<script src="https://libtl.com" data-zone="12476861" data-sdk="show_12476861"></script>
+<script>
+const s1=document.createElement('script');s1.src='https://'+'telegram.org/js/telegram-web-app.js';document.head.appendChild(s1);
+const s2=document.createElement('script');s2.src='https://'+'https://libtl.com;
+</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
-body{background:radial-gradient(circle at center,#2c1e38 0%,#120d1d 70%,#09070e 100%);color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}
-.top-cards{display:flex;gap:8px;padding:10px 12px}
-.t-card{flex:1;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:bold}
-.bal-area{text-align:center;margin:6px 0}
-.bal-val{font-size:34px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px}
-.turbo-badge{background:linear-gradient(90deg,#ff3d00,#ff9100);padding:3px 10px;border-radius:12px;font-size:12px;font-weight:bold;display:none;margin-top:4px}
+body{background:radial-gradient(circle,#2c1e38,#120d1d,#09070e);color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.top{display:flex;gap:8px;padding:10px 12px}
+.card{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px;font-size:12px;font-weight:700;text-align:center}
+.bal-box{text-align:center;margin:6px 0}
+.bal{font-size:34px;font-weight:900}
+.t-badge{background:linear-gradient(90deg,#ff3d00,#ff9100);padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;display:none;margin-top:4px}
 .main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 15px;overflow-y:auto}
-.coin{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe082,#ffb300 60%,#e65100 100%);border:8px solid #ffd54f;box-shadow:0 0 40px rgba(255,179,0,0.45);display:flex;align-items:center;justify-content:center;font-size:75px;font-weight:900;color:#7f3b00;cursor:pointer;margin:0 auto}
-.coin:active{transform:scale(0.93)}
+.coin{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe082,#ffb300 60%,#e65100);border:8px solid #ffd54f;box-shadow:0 0 40px rgba(255,179,0,.45);display:flex;align-items:center;justify-content:center;font-size:75px;font-weight:900;color:#7f3b00;cursor:pointer;margin:0 auto}
+.coin:active{transform:scale(.93)}
 .coin.turbo{box-shadow:0 0 60px #ff3d00;border-color:#ff3d00}
-.en-row{width:100%;max-width:340px;display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px;font-weight:bold}
-.boost-pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);padding:7px 14px;border-radius:12px;color:#fff;font-weight:bold;cursor:pointer}
-.bar-bg{width:100%;max-width:340px;height:10px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;margin-top:8px}
+.en-row{width:100%;max-width:340px;display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px;font-weight:700}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:12px;color:#fff;font-weight:700;cursor:pointer}
+.bar-bg{width:100%;max-width:340px;height:10px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin-top:8px}
 .bar-fill{height:100%;background:linear-gradient(90deg,#ff9100,#ffd700);width:100%}
 .sec{display:none;width:100%;max-width:360px;height:100%;overflow-y:auto;padding-bottom:10px}
 .sec.active{display:block}
-.box{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.btn{background:linear-gradient(90deg,#ff9100,#ff6d00);color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer}
+.box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.btn{background:linear-gradient(90deg,#ff9100,#ff6d00);color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer}
 .btn:disabled{background:#444;color:#888}
-.nav{display:flex;gap:5px;padding:8px;background:rgba(15,10,25,0.95);border-top:1px solid rgba(255,255,255,0.1)}
-.nav button{flex:1;background:rgba(255,255,255,0.05);border:1px solid transparent;border-radius:12px;padding:8px 2px;color:#aaa;font-size:11px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-.nav button.active{color:#ffd700;border-color:#ffd700;background:rgba(255,215,0,0.1)}
-input{width:100%;padding:11px;margin:8px 0;border-radius:10px;border:1px solid #444;background:rgba(0,0,0,0.4);color:#fff;font-size:14px}
+.nav{display:flex;gap:5px;padding:8px;background:rgba(15,10,25,.95);border-top:1px solid rgba(255,255,255,.1)}
+.nav button{flex:1;background:rgba(255,255,255,.05);border:1px solid transparent;border-radius:12px;padding:8px 2px;color:#aaa;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.nav button.active{color:#ffd700;border-color:#ffd700;background:rgba(255,215,0,.1)}
+input{width:100%;padding:11px;margin:8px 0;border-radius:10px;border:1px solid #444;background:rgba(0,0,0,.4);color:#fff;font-size:14px}
 </style>
 </head>
 <body>
-<div class="top-cards">
-  <div class="t-card"><span>🏆 <span id="rankTxt">Bronza</span></span><span>›</span></div>
-  <div class="t-card"><span id="rateTxt">📈 100k = 100 so‘m</span></div>
+<div class="top">
+  <div class="card">🏆 <span id="rk">Bronza</span></div>
+  <div class="card" style="color:#00e676">⏳ Listing: <span id="tm">29k 14s</span></div>
 </div>
-<div class="bal-area">
-  <div class="bal-val">🪙 <span id="bal">0</span></div>
-  <div class="turbo-badge" id="turboBadge">🔥 5X TURBO: <span id="turboSec">20</span>s</div>
+<div class="bal-box">
+  <div class="bal">🪙 <span id="bal">0</span></div>
+  <div class="t-badge" id="tb">🔥 5X TURBO: <span id="ts">20</span>s</div>
 </div>
 <div class="main">
-  <div id="tab-earn" class="sec active" style="text-align:center;display:flex;flex-direction:column;justify-content:center">
-    <div class="coin" id="coinBtn">T</div>
-    <div class="en-row">
-      <span>⚡ <span id="enTxt">500</span>/500</span>
-      <button class="boost-pill" id="quickTurboBtn">🔥 20s 5x Boost</button>
-    </div>
-    <div class="bar-bg"><div class="bar-fill" id="enBar"></div></div>
+  <div id="t-earn" class="sec active" style="text-align:center;display:flex;flex-direction:column;justify-content:center">
+    <div class="coin" id="coin">T</div>
+    <div class="en-row"><span>⚡ <span id="en">500</span>/500</span><button class="pill" id="qt">🔥 20s 5x Boost</button></div>
+    <div class="bar-bg"><div class="bar-fill" id="eb"></div></div>
   </div>
-  <div id="tab-tasks" class="sec">
+  <div id="t-task" class="sec">
     <h3 style="margin-bottom:10px">📋 Kunlik topshiriqlar</h3>
-    <div class="box">
-      <div><b>🎬 Kunlik reklama ko‘rish</b><br><small style="color:#ffd700">+10 000 🪙 (<span id="dailyAdCnt">0</span>/5)</small></div>
-      <button class="btn" id="dailyAdBtn">Ko‘rish</button>
-    </div>
+    <div class="box"><div><b>🎬 Reklama ko‘rish</b><br><small style="color:#ffd700">+15 000 🪙 (<span id="da">0</span>/5)</small></div><button class="btn" id="dab">Ko‘rish</button></div>
     <h3 style="margin:12px 0 8px">📢 Homiy kanallar (+50 000 🪙)</h3>
-    <div class="box"><div>1-Homiy kanal</div><button class="btn" id="t1">Obuna</button></div>
-    <div class="box"><div>2-Homiy kanal</div><button class="btn" id="t2">Obuna</button></div>
-    <div class="box"><div>3-Homiy kanal</div><button class="btn" id="t3">Obuna</button></div>
+    <div class="box"><div>1-Homiy kanal</div><button class="btn" id="c1">Obuna</button></div>
+    <div class="box"><div>2-Homiy kanal</div><button class="btn" id="c2">Obuna</button></div>
+    <div class="box"><div>3-Homiy kanal</div><button class="btn" id="c3">Obuna</button></div>
   </div>
-  <div id="tab-boost" class="sec">
+  <div id="t-boost" class="sec">
     <h3 style="margin-bottom:10px">🔥 Kuchaytirgichlar</h3>
-    <div class="box">
-      <div><b>🚀 5x Turbo (20 soniya)</b><br><small style="color:#aaa">Reklama ko‘rib 5x tez bosish</small></div>
-      <button class="btn" id="boostTurboBtn">Faollashtirish</button>
-    </div>
-    <div class="box">
-      <div><b>🔋 Energiyani to‘ldirish</b><br><small style="color:#aaa">Reklama orqali +500 energiya</small></div>
-      <button class="btn" id="boostEnBtn">To‘ldirish</button>
-    </div>
-    <div class="box">
-      <div><b>👆 Multitap (+<span id="tpTxt">10</span>/bosish)</b><br><small style="color:#ffd700">Narxi: <span id="tcTxt">50000</span> 🪙</small></div>
-      <button class="btn" id="buyTpBtn">Oshirish</button>
-    </div>
+    <div class="box"><div><b>🚀 5x Turbo (20s)</b><br><small style="color:#aaa">Reklama ko‘rib 5x tez bosish</small></div><button class="btn" id="bt">Faollashtirish</button></div>
+    <div class="box"><div><b>🔋 Energiya to‘ldirish</b><br><small style="color:#aaa">Reklama orqali +500 energiya</small></div><button class="btn" id="be">To‘ldirish</button></div>
+    <div class="box"><div><b>👆 Multitap (+<span id="tp">10</span>/tap)</b><br><small style="color:#ffd700">Narxi: <span id="tc">50000</span> 🪙</small></div><button class="btn" id="bp">Oshirish</button></div>
   </div>
-  <div id="tab-skills" class="sec">
+  <div id="t-skill" class="sec">
     <h3 style="margin-bottom:10px">🤖 Skills (Daraja oshirish)</h3>
-    <div class="box">
-      <div><b>⛏️ Oltin shaxta (Lvl <span id="s1Lvl">0</span>)</b><br><small style="color:#aaa"><span id="s1Cost">100000</span> 🪙</small></div>
-      <button class="btn" id="s1Btn">Ochish</button>
-    </div>
-    <div class="box">
-      <div><b>🏦 Tanga banki (Lvl <span id="s2Lvl">0</span>)</b><br><small style="color:#aaa"><span id="s2Cost">250000</span> 🪙</small></div>
-      <button class="btn" id="s2Btn">Ochish</button>
-    </div>
+    <div class="box"><div><b>⛏️ Oltin shaxta (Lvl <span id="s1">0</span>)</b><br><small style="color:#aaa"><span id="s1c">100000</span> 🪙</small></div><button class="btn" id="s1b">Ochish</button></div>
+    <div class="box"><div><b>🏦 Tanga banki (Lvl <span id="s2">0</span>)</b><br><small style="color:#aaa"><span id="s2c">250000</span> 🪙</small></div><button class="btn" id="s2b">Ochish</button></div>
   </div>
-  <div id="tab-cashier" class="sec">
+  <div id="t-air" class="sec">
     <div class="box" style="flex-direction:column;text-align:center;border-color:#ffd700">
-      <div style="font-size:12px;color:#aaa">Joriy birja kursi:</div>
-      <div style="font-size:18px;font-weight:bold;color:#ffd700;margin:4px 0" id="bigRate">100 000 🪙 = 100 so‘m</div>
-      <div style="font-size:13px;color:#00e676">Balansingiz: <b id="somBal">0</b> so‘m</div>
+      <div style="font-size:16px;font-weight:700;color:#ffd700">💎 1-Mavsum Listing (Airdrop)</div>
+      <p style="font-size:12px;color:#ccc;margin-top:6px;line-height:1.4">Taqsimot kunida <b>Oltin</b> va undan yuqori ligadagi barcha faol o‘yinchilarga tangalari hisobidan pul mukofotlari tarqatiladi!</p>
     </div>
-    <p style="font-size:12px;color:#aaa;margin-bottom:6px">Minimal yechish: 3 000 so‘m</p>
+    <p style="font-size:12px;color:#aaa;margin-bottom:6px">Hamyon yoki karta raqamingizni oldindan bog‘lang:</p>
     <input type="text" id="wal" placeholder="Karta yoki telefon raqamingiz">
-    <button class="btn" style="width:100%;padding:12px;background:#00c853;font-size:14px" id="wBtn">💸 Pul yechish</button>
-    <div style="text-align:center;margin-top:12px;font-size:12px;color:#888">To‘lovlar kanali: <b style="color:#ffd700">@oltin_klikker</b></div>
+    <button class="btn" style="width:100%;padding:12px;background:#00c853;font-size:14px" id="wb">✅ Hamyonni saqlash</button>
+    <div style="text-align:center;margin-top:12px;font-size:12px;color:#888">Rasmiy kanal: <b style="color:#ffd700">@oltin_klikker</b></div>
   </div>
 </div>
 <div class="nav">
-  <button class="active" data-t="tab-earn"><span>🪙</span>Earn</button>
-  <button data-t="tab-tasks"><span>☑️</span>Tasks</button>
-  <button data-t="tab-boost"><span>🔥</span>Boost</button>
-  <button data-t="tab-skills"><span>🤖</span>Skills</button>
-  <button data-t="tab-cashier"><span>💰</span>Cashier</button>
+  <button class="active" data-t="t-earn"><span>🪙</span>Earn</button>
+  <button data-t="t-task"><span>☑️</span>Tasks</button>
+  <button data-t="t-boost"><span>🔥</span>Boost</button>
+  <button data-t="t-skill"><span>🤖</span>Skills</button>
+  <button data-t="t-air"><span>💎</span>Listing</button>
 </div>
 <script>
-const SCRIPT_URL='SHU_YERGA_GOOGLE_SCRIPT_HAVOLASI';
-const RANKS=[[0,'Bronza'],[100000,'Kumush'],[300000,'Oltin'],[700000,'Platina'],[1500000,'Olmos'],[3000000,'Afsonaviy'],[5000000,'👑 ClickMaster']];
-let c=+(localStorage.getItem('c')||0),e=+(localStorage.getItem('e')??500),tp=+(localStorage.getItem('tp')||10),tc=+(localStorage.getItem('tc')||50000);
-let s1=+(localStorage.getItem('s1')||0),s2=+(localStorage.getItem('s2')||0),dAd=+(localStorage.getItem('dAd')||0);
-let turboMult=1,turboTimer=null;
-function getRate(){const h=Math.floor(Date.now()/3600000),arr=[85,100,115,125,95,110,80,120];return arr[h%arr.length];}
+const R=[[0,'Bronza'],[100000,'Kumush'],[300000,'Oltin'],[700000,'Platina'],[1500000,'Olmos'],[3000000,'Afsonaviy'],[5000000,'👑 ClickMaster']];
+let c=+(localStorage.getItem('c')||0),e=+(localStorage.getItem('e')??500),tp=+(localStorage.getItem('tp')||10),tc=+(localStorage.getItem('tc')||50000),s1=+(localStorage.getItem('s1')||0),s2=+(localStorage.getItem('s2')||0),da=+(localStorage.getItem('da')||0),tm=1,tt=null;
+const $=id=>document.getElementById(id);
 function ui(){
-  const r=getRate();
-  document.getElementById('bal').innerText=c.toLocaleString();
-  document.getElementById('enTxt').innerText=e;
-  document.getElementById('enBar').style.width=(e/5)+'%';
-  document.getElementById('tpTxt').innerText=tp;
-  document.getElementById('tcTxt').innerText=tc.toLocaleString();
-  document.getElementById('s1Lvl').innerText=s1;
-  document.getElementById('s1Cost').innerText=((s1+1)*100000).toLocaleString();
-  document.getElementById('s2Lvl').innerText=s2;
-  document.getElementById('s2Cost').innerText=((s2+1)*250000).toLocaleString();
-  document.getElementById('dailyAdCnt').innerText=dAd;
-  if(dAd>=5)document.getElementById('dailyAdBtn').disabled=true;
-  document.getElementById('rateTxt').innerText='📈 100k = '+r+' so‘m';
-  document.getElementById('bigRate').innerText='100 000 🪙 = '+r+' so‘m';
-  document.getElementById('somBal').innerText=Math.floor((c/100000)*r).toLocaleString();
-  let rk='Bronza';for(let i=0;i<RANKS.length;i++)if(c>=RANKS[i][0])rk=RANKS[i][1];
-  document.getElementById('rankTxt').innerText=rk;
-  localStorage.setItem('c',c);localStorage.setItem('e',e);localStorage.setItem('tp',tp);localStorage.setItem('tc',tc);
-  localStorage.setItem('s1',s1);localStorage.setItem('s2',s2);localStorage.setItem('dAd',dAd);
+  $('bal').innerText=c.toLocaleString();$('en').innerText=e;$('eb').style.width=(e/5)+'%';
+  $('tp').innerText=tp;$('tc').innerText=tc.toLocaleString();$('s1').innerText=s1;$('s1c').innerText=((s1+1)*100000).toLocaleString();
+  $('s2').innerText=s2;$('s2c').innerText=((s2+1)*250000).toLocaleString();$('da').innerText=da;if(da>=5)$('dab').disabled=true;
+  let rk='Bronza';for(let i=0;i<R.length;i++)if(c>=R[i][0])rk=R[i][1];$('rk').innerText=rk;
+  localStorage.setItem('c',c);localStorage.setItem('e',e);localStorage.setItem('tp',tp);localStorage.setItem('tc',tc);localStorage.setItem('s1',s1);localStorage.setItem('s2',s2);localStorage.setItem('da',da);
 }
-document.querySelectorAll('.nav button').forEach(btn=>{
-  btn.onclick=()=>{
-    document.querySelectorAll('.sec').forEach(s=>{s.classList.remove('active');s.style.display='none';});
-    document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-    const target=document.getElementById(btn.getAttribute('data-t'));
-    target.classList.add('active');
-    target.style.display=btn.getAttribute('data-t')==='tab-earn'?'flex':'block';
-    btn.classList.add('active');
-  };
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.sec').forEach(s=>{s.classList.remove('active');s.style.display='none';});
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+  const g=$(b.getAttribute('data-t'));g.classList.add('active');g.style.display=b.getAttribute('data-t')==='t-earn'?'flex':'block';b.classList.add('active');
 });
-document.getElementById('coinBtn').onclick=()=>{
-  if(e>0){c+=(tp*turboMult);e--;ui();}
+$('coin').onclick=()=>{if(e>0){c+=(tp*tm);e--;ui();}else alert('⚡ Energiya tugadi! Boost bo‘limidan reklama ko‘rib to‘ldiring.');};
+function ad(cb){if(typeof show_12476861==='function')show_12476861().then(cb).catch(()=>alert('Reklama yuklanmadi.'));else alert('Reklama tayyorlanmoqda, 3 soniya kuting.');}
+function turbo(){ad(()=>{tm=5;let s=20;$('coin').classList.add('turbo');$('tb').style.display='inline-block';$('ts').innerText=s;clearInterval(tt);tt=setInterval(()=>{s--;$('ts').innerText=s;if(s<=0){clearInterval(tt);tm=1;$('coin').classList.remove('turbo');$('tb').style.display='none';}},1000);});}
+$('qt').onclick=turbo;$('bt').onclick=turbo;
+$('be').onclick=()=>ad(()=>{e=500;ui();alert('🔋 +500 Energiya to‘ldirildi!');});
+$('dab').onclick=()=>{if(da<5)ad(()=>{da++;c+=15000;ui();alert('🎬 +15 000 tanga!');});};
+$('bp').onclick=()=>{if(c<tc)return alert('Tanga yetarli emas!');c-=tc;tp+=10;tc=Math.floor(tc*2.2);ui();};
+$('s1b').onclick=()=>{let k=(s1+1)*100000;if(c<k)return alert('Tanga yetarli emas!');c-=k;s1++;ui();};
+$('s2b').onclick=()=>{let k=(s2+1)*250000;if(c<k)return alert('Tanga yetarli emas!');c-=k;s2++;ui();};
