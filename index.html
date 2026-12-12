@@ -17,7 +17,7 @@ body{background:#121212;color:#fff;display:flex;flex-direction:column;height:100
 .energy-box{width:100%;max-width:320px;margin-top:20px;text-align:center}
 .bar-bg{width:100%;height:14px;background:#333;border-radius:10px;overflow:hidden;margin-top:6px}
 .bar-fill{height:100%;background:#00e676;width:100%}
-.ad-btn{margin-top:12px;padding:12px;background:#2979ff;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:bold;width:100%;max-width:320px;cursor:pointer}
+.ad-btn{margin-top:12px;padding:13px;background:#2979ff;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:bold;width:100%;max-width:320px;cursor:pointer}
 .section{display:none;width:100%;max-width:360px}
 .section.active{display:block}
 .card{background:#1e1e1e;padding:12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
@@ -26,101 +26,161 @@ body{background:#121212;color:#fff;display:flex;flex-direction:column;height:100
 .nav button{flex:1;padding:14px;background:none;border:none;color:#aaa;font-size:14px;font-weight:bold;cursor:pointer}
 .nav button.active{color:#ffd700;border-top:2px solid #ffd700}
 input{width:100%;padding:11px;margin:8px 0;border-radius:8px;border:1px solid #444;background:#222;color:#fff;font-size:14px}
+#sub-gate{position:fixed;inset:0;background:#121212;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:25px;text-align:center}
 </style>
 </head>
 <body>
+
+<!-- MAJBURIY OBUNA OYNASI (TANGA BERILMAYDI) -->
+<div id="sub-gate">
+    <div style="font-size:50px;margin-bottom:15px">🔒</div>
+    <h2 style="margin-bottom:10px;color:#ffd700">Majburiy obuna!</h2>
+    <p style="font-size:14px;color:#ccc;line-height:1.5;margin-bottom:20px">
+        O‘yinni boshlash uchun rasmiy <b>To‘lovlar kanalimizga</b> obuna bo‘ling.<br>
+        <small style="color:#888">(Ushbu obuna uchun tanga berilmaydi)</small>
+    </p>
+    <button class="ad-btn" style="background:#2979ff" id="goSubBtn">📢 Kanalga obuna bo‘lish</button>
+    <button class="ad-btn" style="background:#00c853;margin-top:10px" id="checkSubBtn">✅ Obunani tekshirish</button>
+</div>
+
 <div class="header">
-<div style="font-size:13px;color:#aaa">Sizning balansingiz:</div>
-<div class="balance" id="bal">0</div>
-<div style="font-size:12px;color:#00e676">10 000 tanga = 100 so‘m</div>
+    <div style="font-size:13px;color:#aaa">Sizning balansingiz:</div>
+    <div class="balance" id="bal">0</div>
+    <div style="font-size:12px;color:#00e676">10 000 tanga = 100 so‘m</div>
 </div>
+
 <div class="main">
-<div id="tab-click" class="section active" style="text-align:center">
-<div class="coin-btn" id="coinBtn">🪙</div>
-<div class="energy-box">
-<div>⚡ Energiya: <span id="enTxt">500</span> / 500</div>
-<div class="bar-bg"><div class="bar-fill" id="enBar"></div></div>
+    <!-- 1. KLIKER -->
+    <div id="tab-click" class="section active" style="text-align:center">
+        <div class="coin-btn" id="coinBtn">🪙</div>
+        <div class="energy-box">
+            <div>⚡ Energiya: <span id="enTxt">500</span> / 500</div>
+            <div class="bar-bg"><div class="bar-fill" id="enBar"></div></div>
+        </div>
+        <button class="ad-btn" id="adBtn">🎬 Reklama ko‘rib +500 Energiya olish</button>
+        <button class="ad-btn" style="background:#ff6d00" id="popBtn">🎁 Tezkor reklama (+500 Tanga)</button>
+    </div>
+
+    <!-- 2. HOMIY KANALLAR (TANGA BERADI) -->
+    <div id="tab-tasks" class="section">
+        <h3 style="margin-bottom:12px">📢 Homiy kanallar (+5 000 tanga)</h3>
+        <div class="card"><div>1-Homiy kanal</div><button id="t1">Bajarish</button></div>
+        <div class="card"><div>2-Homiy kanal</div><button id="t2">Bajarish</button></div>
+        <div class="card"><div>3-Homiy kanal</div><button id="t3">Bajarish</button></div>
+    </div>
+
+    <!-- 3. PUL YECHISH -->
+    <div id="tab-withdraw" class="section">
+        <h3 style="margin-bottom:8px">💳 Pul yechish</h3>
+        <p style="font-size:13px;color:#aaa;margin-bottom:10px">Minimal yechish: 300 000 tanga (3 000 so‘m)</p>
+        <input type="text" id="wal" placeholder="Karta yoki telefon raqamingiz">
+        <button class="ad-btn" style="background:#00c853" id="wBtn">Ariza yuborish</button>
+        <button class="ad-btn" style="background:#37474f;margin-top:15px" id="payChBtn">🧾 To‘lovlar kanali (Isbotlar)</button>
+    </div>
 </div>
-<button class="ad-btn" id="adBtn">🎬 Reklama ko‘rib +500 Energiya olish</button>
-<button class="ad-btn" style="background:#ff6d00" id="popBtn">🎁 Tezkor reklama (+500 Tanga)</button>
-</div>
-<div id="tab-tasks" class="section">
-<h3 style="margin-bottom:12px">📢 Homiy kanallar (+5 000 tanga)</h3>
-<div class="card"><div>1-Homiy kanal</div><button id="t1">Bajarish</button></div>
-<div class="card"><div>2-Homiy kanal</div><button id="t2">Bajarish</button></div>
-</div>
-<div id="tab-withdraw" class="section">
-<h3 style="margin-bottom:8px">💳 Pul yechish</h3>
-<p style="font-size:13px;color:#aaa;margin-bottom:10px">Minimal yechish: 300 000 tanga (3 000 so‘m)</p>
-<input type="text" id="wal" placeholder="Karta yoki telefon raqamingiz">
-<button class="ad-btn" style="background:#00c853" id="wBtn">Ariza yuborish</button>
-<button class="ad-btn" style="background:#37474f;margin-top:15px" id="payChBtn">🧾 To‘lovlar kanali (Isbotlar)</button>
-</div>
-</div>
+
 <div class="nav">
-<button class="active" id="n1">🪙 Kliker</button>
-<button id="n2">📋 Topshiriq</button>
-<button id="n3">💳 Yechish</button>
+    <button class="active" id="n1">🪙 Kliker</button>
+    <button id="n2">📋 Topshiriq</button>
+    <button id="n3">💳 Yechish</button>
 </div>
+
 <script>
 const SCRIPT_URL = 'SHU_YERGA_GOOGLE_SCRIPT_HAVOLASI';
+const TOLOVLAR_KANALI = 'https://t.me';
+
 const tg = window.Telegram.WebApp;
 tg.expand();
+
+// Majburiy obuna tekshiruvi (0 tanga beradi)
+let clickedSub = false;
+if (localStorage.getItem('sub_done') === '1') {
+    document.getElementById('sub-gate').style.display = 'none';
+}
+document.getElementById('goSubBtn').onclick = () => {
+    clickedSub = true;
+    window.open(TOLOVLAR_KANALI);
+};
+document.getElementById('checkSubBtn').onclick = function() {
+    if (!clickedSub) {
+        alert('❌ Avval "Kanalga obuna bo‘lish" tugmasini bosib kanalga kiring!');
+        return;
+    }
+    this.innerText = 'Tekshirilmoqda...';
+    setTimeout(() => {
+        localStorage.setItem('sub_done', '1');
+        document.getElementById('sub-gate').style.display = 'none';
+    }, 2000);
+};
+
 let c = +(localStorage.getItem('c') || 0);
 let e = +(localStorage.getItem('e') ?? 500);
+
 const ui = () => {
-  document.getElementById('bal').innerText = c;
-  document.getElementById('enTxt').innerText = e;
-  document.getElementById('enBar').style.width = (e / 5) + '%';
-  localStorage.setItem('c', c);
-  localStorage.setItem('e', e);
+    document.getElementById('bal').innerText = c;
+    document.getElementById('enTxt').innerText = e;
+    document.getElementById('enBar').style.width = (e / 5) + '%';
+    localStorage.setItem('c', c);
+    localStorage.setItem('e', e);
 };
+
 document.getElementById('coinBtn').onclick = () => {
-  if (e > 0) { c++; e--; ui(); }
-  else { alert('⚡ Energiya tugadi! Video ko‘ring va hoziroq +500 Energiya oling!'); }
+    if (e > 0) { c++; e--; ui(); }
+    else { alert('⚡ Energiya tugadi! Video ko‘ring va hoziroq +500 Energiya oling!'); }
 };
+
 document.getElementById('adBtn').onclick = () => {
-  if (typeof show_12476861 === 'function') {
-    show_12476861().then(() => { e = 500; ui(); alert('+500 Energiya berildi!'); }).catch(() => {});
-  }
+    if (typeof show_12476861 === 'function') {
+        show_12476861().then(() => { e = 500; ui(); alert('+500 Energiya berildi!'); }).catch(() => {});
+    }
 };
+
 document.getElementById('popBtn').onclick = () => {
-  if (typeof show_12476861 === 'function') {
-    show_12476861('pop').then(() => { c += 500; ui(); alert('+500 tanga qo‘shildi!'); }).catch(() => {});
-  }
+    if (typeof show_12476861 === 'function') {
+        show_12476861('pop').then(() => { c += 500; ui(); alert('+500 tanga qo‘shildi!'); }).catch(() => {});
+    }
 };
+
 setTimeout(() => {
-  if (typeof show_12476861 === 'function') {
-    show_12476861({ type: 'inApp', inAppSettings: { frequency: 2, capping: 0.1, interval: 30, timeout: 5, everyPage: false } });
-  }
-}, 3000);
+    if (typeof show_12476861 === 'function') {
+        show_12476861({ type: 'inApp', inAppSettings: { frequency: 2, capping: 0.1, interval: 30, timeout: 5, everyPage: false } });
+    }
+}, 4000);
+
 const tab = (id, btn) => {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
 };
+
 document.getElementById('n1').onclick = function() { tab('tab-click', this); };
 document.getElementById('n2').onclick = function() { tab('tab-tasks', this); };
 document.getElementById('n3').onclick = function() { tab('tab-withdraw', this); };
+
+// Homiy kanallar (bulardan tanga beriladi)
 document.getElementById('t1').onclick = function() { window.open('https://t.me'); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
 document.getElementById('t2').onclick = function() { window.open('https://t.me'); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
-document.getElementById('payChBtn').onclick = () => { window.open('https://t.me'); };
+document.getElementById('t3').onclick = function() { window.open('https://t.me'); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
+
+document.getElementById('payChBtn').onclick = () => { window.open(TOLOVLAR_KANALI); };
+
 document.getElementById('wBtn').onclick = () => {
-  const wallet = document.getElementById('wal').value;
-  if (c < 300000) return alert('Minimal yechish 300 000 tanga (3 000 so‘m)!');
-  if (!wallet) return alert('Raqam kiriting!');
-  const user = tg.initDataUnsafe?.user;
-  const userInfo = user ? `${user.first_name} (@${user.username || 'yoq'})` : 'Foydalanuvchi';
-  const sumSom = Math.floor(c / 100);
-  fetch(SCRIPT_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    body: JSON.stringify({ type: 'withdraw', user: userInfo, sum: sumSom, wallet: wallet })
-  }).then(() => {
-    alert('Arizangiz qabul qilindi!'); c = 0; ui();
-  });
+    const wallet = document.getElementById('wal').value;
+    if (c < 300000) return alert('Minimal yechish 300 000 tanga (3 000 so‘m)!');
+    if (!wallet) return alert('Karta yoki telefon raqamingizni kiriting!');
+    const user = tg.initDataUnsafe?.user;
+    const userInfo = user ? `${user.first_name} (@${user.username || 'yoq'})` : 'Foydalanuvchi';
+    const sumSom = Math.floor(c / 100);
+    fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify({ type: 'withdraw', user: userInfo, sum: sumSom, wallet: wallet })
+    }).then(() => {
+        alert('Arizangiz qabul qilindi!'); c = 0; ui();
+    });
 };
+
 ui();
 </script>
 </body>
