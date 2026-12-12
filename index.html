@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Oltin Klikker</title>
+<script src="https://telegram.org"></script>
+<script src='https://libtl.com' data-zone='12476861' data-sdk='show_12476861'></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
 body{background:#121212;color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}
@@ -15,12 +17,11 @@ body{background:#121212;color:#fff;display:flex;flex-direction:column;height:100
 .energy-box{width:100%;max-width:320px;margin-top:25px;text-align:center}
 .bar-bg{width:100%;height:14px;background:#333;border-radius:10px;overflow:hidden;margin-top:6px}
 .bar-fill{height:100%;background:#00e676;width:100%}
-.ad-btn{margin-top:15px;padding:12px;background:#2979ff;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:bold;width:100%;max-width:320px}
+.ad-btn{margin-top:12px;padding:12px;background:#2979ff;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:bold;width:100%;max-width:320px}
 .section{display:none;width:100%;max-width:360px}
 .section.active{display:block}
 .card{background:#1e1e1e;padding:12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
 .card button{background:#00c853;color:#fff;border:none;padding:8px 12px;border-radius:6px;font-weight:bold}
-.banner-area{background:#222;text-align:center;padding:8px;font-size:12px;color:#888;border-top:1px solid #333}
 .nav{display:flex;background:#1e1e1e;border-top:1px solid #333}
 .nav button{flex:1;padding:14px;background:none;border:none;color:#aaa;font-size:14px;font-weight:bold}
 .nav button.active{color:#ffd700;border-top:2px solid #ffd700}
@@ -41,6 +42,7 @@ input{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #4
 <div class="bar-bg"><div class="bar-fill" id="enBar"></div></div>
 </div>
 <button class="ad-btn" id="adBtn">🎬 Reklama ko‘rib +1000 Energiya olish</button>
+<button class="ad-btn" style="background:#ff6d00" id="popBtn">🎁 Tezkor reklama (+50 Tanga)</button>
 </div>
 <div id="tab-tasks" class="section">
 <h3 style="margin-bottom:12px">📢 Homiy kanallar (+500 tanga)</h3>
@@ -54,7 +56,6 @@ input{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #4
 <button class="ad-btn" style="background:#00c853" id="wBtn">Ariza yuborish</button>
 </div>
 </div>
-<div class="banner-area" id="bottom-banner">[Pastki reklama banneri joyi]</div>
 <div class="nav">
 <button class="active" id="n1">🪙 Kliker</button>
 <button id="n2">📋 Topshiriq</button>
@@ -74,10 +75,34 @@ document.getElementById('coinBtn').onclick = () => {
   if (e > 0) { c++; e--; ui(); }
   else { alert('Energiya tugadi! Reklama ko‘rib to‘ldiring.'); }
 };
+// 1. Rewarded Interstitial (Energiya to'ldirish)
 document.getElementById('adBtn').onclick = () => {
-  alert('Reklama ko‘rildi! Energiya 100% to‘ldi.');
-  e = 1000; ui();
+  if (typeof show_12476861 === 'function') {
+    show_12476861().then(() => {
+      e = 1000; ui();
+      alert('Reklama ko‘rildi! Energiya 100% to‘ldi.');
+    }).catch(() => alert('Reklama yuklanmadi, qayta urining.'));
+  }
 };
+// 2. Rewarded Popup (Qo'shimcha tanga olish)
+document.getElementById('popBtn').onclick = () => {
+  if (typeof show_12476861 === 'function') {
+    show_12476861('pop').then(() => {
+      c += 50; ui();
+      alert('+50 tanga qo‘shildi!');
+    }).catch(() => {});
+  }
+};
+// 3. In-App Interstitial (O'yin ichida avtomatik chiqadigan reklama)
+setTimeout(() => {
+  if (typeof show_12476861 === 'function') {
+    show_12476861({
+      type: 'inApp',
+      inAppSettings: { frequency: 2, capping: 0.1, interval: 30, timeout: 5, everyPage: false }
+    });
+  }
+}, 3000);
+
 setInterval(() => { if (e < 1000) { e++; ui(); } }, 7200);
 const tab = (id, btn) => {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
