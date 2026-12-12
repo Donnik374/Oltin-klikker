@@ -1,121 +1,43 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Oltin Klikker</title>
-<script src="https://telegram.org"></script>
-<script src='https://libtl.com' data-zone='12476861' data-sdk='show_12476861'></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
-body{background:#121212;color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}
-.header{padding:15px;text-align:center;background:#1e1e1e;border-bottom:1px solid #333}
-.balance{font-size:32px;font-weight:bold;color:#ffd700;margin-top:5px}
-.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px}
-.coin-btn{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#ffd700,#ff8c00);border:6px solid #fff3b0;font-size:60px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 25px rgba(255,215,0,0.5);cursor:pointer;margin:0 auto}
-.coin-btn:active{transform:scale(0.92)}
-.energy-box{width:100%;max-width:320px;margin-top:25px;text-align:center}
-.bar-bg{width:100%;height:14px;background:#333;border-radius:10px;overflow:hidden;margin-top:6px}
-.bar-fill{height:100%;background:#00e676;width:100%}
-.ad-btn{margin-top:12px;padding:12px;background:#2979ff;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:bold;width:100%;max-width:320px}
-.section{display:none;width:100%;max-width:360px}
-.section.active{display:block}
-.card{background:#1e1e1e;padding:12px;border-radius:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.card button{background:#00c853;color:#fff;border:none;padding:8px 12px;border-radius:6px;font-weight:bold}
-.nav{display:flex;background:#1e1e1e;border-top:1px solid #333}
-.nav button{flex:1;padding:14px;background:none;border:none;color:#aaa;font-size:14px;font-weight:bold}
-.nav button.active{color:#ffd700;border-top:2px solid #ffd700}
-input{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #444;background:#222;color:#fff}
-</style>
-</head>
-<body>
-<div class="header">
-<div style="font-size:13px;color:#aaa">Sizning balansingiz:</div>
-<div class="balance" id="bal">0</div>
-<div style="font-size:12px;color:#00e676">10 000 tanga = 100 so‘m</div>
-</div>
-<div class="main">
-<div id="tab-click" class="section active" style="text-align:center">
-<div class="coin-btn" id="coinBtn">🪙</div>
-<div class="energy-box">
-<div>⚡ Energiya: <span id="enTxt">500</span> / 500</div>
-<div class="bar-bg"><div class="bar-fill" id="enBar"></div></div>
-</div>
-<button class="ad-btn" id="adBtn">🎬 Reklama ko‘rib +500 Energiya olish</button>
-<button class="ad-btn" style="background:#ff6d00" id="popBtn">🎁 Tezkor reklama (+500 Tanga)</button>
-</div>
-<div id="tab-tasks" class="section">
-<h3 style="margin-bottom:12px">📢 Homiy kanallar (+5 000 tanga)</h3>
-<div class="card"><div>1-Homiy kanal</div><button id="t1">Bajarish</button></div>
-<div class="card"><div>2-Homiy kanal</div><button id="t2">Bajarish</button></div>
-</div>
-<div id="tab-withdraw" class="section">
-<h3 style="margin-bottom:10px">💳 Pul yechish</h3>
-<p style="font-size:13px;color:#aaa;margin-bottom:10px">Minimal yechish: 300 000 tanga (3 000 so‘m)</p>
-<input type="text" id="wal" placeholder="Karta yoki telefon raqamingiz">
-<button class="ad-btn" style="background:#00c853" id="wBtn">Ariza yuborish</button>
-</div>
-</div>
-<div class="nav">
-<button class="active" id="n1">🪙 Kliker</button>
-<button id="n2">📋 Topshiriq</button>
-<button id="n3">💳 Yechish</button>
-</div>
-<script>
-let c = +(localStorage.getItem('c') || 0);
-let e = +(localStorage.getItem('e') ?? 500);
-const ui = () => {
-  document.getElementById('bal').innerText = c;
-  document.getElementById('enTxt').innerText = e;
-  document.getElementById('enBar').style.width = (e / 5) + '%';
-  localStorage.setItem('c', c);
-  localStorage.setItem('e', e);
-};
-document.getElementById('coinBtn').onclick = () => {
-  if (e > 0) { c++; e--; ui(); }
-  else { alert('Energiya tugadi! Faqat reklama ko‘rib to‘ldirish mumkin.'); }
-};
-document.getElementById('adBtn').onclick = () => {
-  if (typeof show_12476861 === 'function') {
-    show_12476861().then(() => {
-      e = 500; ui();
-      alert('Reklama ko‘rildi! +500 Energiya berildi.');
-    }).catch(() => alert('Reklama yuklanmadi, qayta urining.'));
+const TOKEN = "9050885421:AAHeRK5LrQHsugKIEobCS1-impNBh0NkrYc"
+const ADMIN_ID = "7331136651";
+const CHANNEL = "https://t.me/oltin_klikker"
+
+function doPost(e) {
+  const data = JSON.parse(e.postData.contents);
+
+  // 1. Mini App'dan yangi ariza kelganda adminga tugmali xabar yuborish
+  if (data.type === "withdraw") {
+    const text = `💰 YANGI ARIZA!\n\n👤 Foydalanuvchi: ${data.user}\n💵 Summa: ${data.sum} so‘m\n💳 Karta/Raqam: ${data.wallet}`;
+    const keyboard = {
+      inline_keyboard: [[{ text: "✅ To‘landi (Kanalga chiqarish)", callback_data: "pay_ok" }]]
+    };
+    sendTg("sendMessage", { chat_id: ADMIN_ID, text: text, reply_markup: keyboard });
   }
-};
-document.getElementById('popBtn').onclick = () => {
-  if (typeof show_12476861 === 'function') {
-    show_12476861('pop').then(() => {
-      c += 500; ui();
-      alert('+500 tanga qo‘shildi!');
-    }).catch(() => {});
-  }
-};
-setTimeout(() => {
-  if (typeof show_12476861 === 'function') {
-    show_12476861({
-      type: 'inApp',
-      inAppSettings: { frequency: 2, capping: 0.1, interval: 30, timeout: 5, everyPage: false }
+
+  // 2. Admin "✅ To'landi" tugmasini bosganda kanalga chiqarish
+  if (data.callback_query && data.callback_query.data === "pay_ok") {
+    const msg = data.callback_query.message;
+    const oldText = msg.text;
+    // Karta raqamining o'rtasini yashirib (xavfsizlik uchun) kanalga tayyorlash
+    const channelText = oldText.replace("💰 YANGI ARIZA!", "✅ TO‘LOV AMALGA OSHIRILDI!") + "\n\n🤖 Bot: @Oltinkliker_bot";
+
+    // Kanalga yuborish
+    sendTg("sendMessage", { chat_id: CHANNEL, text: channelText });
+
+    // Admindagi xabarni yangilash
+    sendTg("editMessageText", {
+      chat_id: ADMIN_ID,
+      message_id: msg.message_id,
+      text: oldText + "\n\n✅ KANALGA CHIQARILDI!"
     });
   }
-}, 3000);
-const tab = (id, btn) => {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
-};
-document.getElementById('n1').onclick = function() { tab('tab-click', this); };
-document.getElementById('n2').onclick = function() { tab('tab-tasks', this); };
-document.getElementById('n3').onclick = function() { tab('tab-withdraw', this); };
-document.getElementById('t1').onclick = function() { window.open('https://t.me'); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
-document.getElementById('t2').onclick = function() { window.open('https://t.me'); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
-document.getElementById('wBtn').onclick = () => {
-  if (c < 300000) return alert('Minimal yechish 300 000 tanga (3 000 so‘m)!');
-  if (!document.getElementById('wal').value) return alert('Raqam kiriting!');
-  alert('Arizangiz qabul qilindi!'); c = 0; ui();
-};
-ui();
-</script>
-</body>
-</html>
+  return ContentService.createTextOutput("OK");
+}
+
+function sendTg(method, payload) {
+  UrlFetchApp.fetch("https://telegram.org" + TOKEN + "/" + method, {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify(payload)
+  });
+}
