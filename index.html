@@ -32,26 +32,26 @@ input{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #4
 <div class="header">
 <div style="font-size:13px;color:#aaa">Sizning balansingiz:</div>
 <div class="balance" id="bal">0</div>
-<div style="font-size:12px;color:#00e676">1 000 tanga = 100 so‘m</div>
+<div style="font-size:12px;color:#00e676">10 000 tanga = 100 so‘m</div>
 </div>
 <div class="main">
 <div id="tab-click" class="section active" style="text-align:center">
 <div class="coin-btn" id="coinBtn">🪙</div>
 <div class="energy-box">
-<div>⚡ Energiya: <span id="enTxt">1000</span> / 1000</div>
+<div>⚡ Energiya: <span id="enTxt">500</span> / 500</div>
 <div class="bar-bg"><div class="bar-fill" id="enBar"></div></div>
 </div>
-<button class="ad-btn" id="adBtn">🎬 Reklama ko‘rib +1000 Energiya olish</button>
-<button class="ad-btn" style="background:#ff6d00" id="popBtn">🎁 Tezkor reklama (+50 Tanga)</button>
+<button class="ad-btn" id="adBtn">🎬 Reklama ko‘rib +500 Energiya olish</button>
+<button class="ad-btn" style="background:#ff6d00" id="popBtn">🎁 Tezkor reklama (+500 Tanga)</button>
 </div>
 <div id="tab-tasks" class="section">
-<h3 style="margin-bottom:12px">📢 Homiy kanallar (+500 tanga)</h3>
+<h3 style="margin-bottom:12px">📢 Homiy kanallar (+5 000 tanga)</h3>
 <div class="card"><div>1-Homiy kanal</div><button id="t1">Bajarish</button></div>
 <div class="card"><div>2-Homiy kanal</div><button id="t2">Bajarish</button></div>
 </div>
 <div id="tab-withdraw" class="section">
 <h3 style="margin-bottom:10px">💳 Pul yechish</h3>
-<p style="font-size:13px;color:#aaa;margin-bottom:10px">Minimal yechish: 30 000 tanga (3 000 so‘m)</p>
+<p style="font-size:13px;color:#aaa;margin-bottom:10px">Minimal yechish: 300 000 tanga (3 000 so‘m)</p>
 <input type="text" id="wal" placeholder="Karta yoki telefon raqamingiz">
 <button class="ad-btn" style="background:#00c853" id="wBtn">Ariza yuborish</button>
 </div>
@@ -63,37 +63,34 @@ input{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #4
 </div>
 <script>
 let c = +(localStorage.getItem('c') || 0);
-let e = +(localStorage.getItem('e') ?? 1000);
+let e = +(localStorage.getItem('e') ?? 500);
 const ui = () => {
   document.getElementById('bal').innerText = c;
   document.getElementById('enTxt').innerText = e;
-  document.getElementById('enBar').style.width = (e / 10) + '%';
+  document.getElementById('enBar').style.width = (e / 5) + '%';
   localStorage.setItem('c', c);
   localStorage.setItem('e', e);
 };
 document.getElementById('coinBtn').onclick = () => {
   if (e > 0) { c++; e--; ui(); }
-  else { alert('Energiya tugadi! Reklama ko‘rib to‘ldiring.'); }
+  else { alert('Energiya tugadi! Faqat reklama ko‘rib to‘ldirish mumkin.'); }
 };
-// 1. Rewarded Interstitial (Energiya to'ldirish)
 document.getElementById('adBtn').onclick = () => {
   if (typeof show_12476861 === 'function') {
     show_12476861().then(() => {
-      e = 1000; ui();
-      alert('Reklama ko‘rildi! Energiya 100% to‘ldi.');
+      e = 500; ui();
+      alert('Reklama ko‘rildi! +500 Energiya berildi.');
     }).catch(() => alert('Reklama yuklanmadi, qayta urining.'));
   }
 };
-// 2. Rewarded Popup (Qo'shimcha tanga olish)
 document.getElementById('popBtn').onclick = () => {
   if (typeof show_12476861 === 'function') {
     show_12476861('pop').then(() => {
-      c += 50; ui();
-      alert('+50 tanga qo‘shildi!');
+      c += 500; ui();
+      alert('+500 tanga qo‘shildi!');
     }).catch(() => {});
   }
 };
-// 3. In-App Interstitial (O'yin ichida avtomatik chiqadigan reklama)
 setTimeout(() => {
   if (typeof show_12476861 === 'function') {
     show_12476861({
@@ -102,8 +99,6 @@ setTimeout(() => {
     });
   }
 }, 3000);
-
-setInterval(() => { if (e < 1000) { e++; ui(); } }, 7200);
 const tab = (id, btn) => {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
@@ -113,10 +108,10 @@ const tab = (id, btn) => {
 document.getElementById('n1').onclick = function() { tab('tab-click', this); };
 document.getElementById('n2').onclick = function() { tab('tab-tasks', this); };
 document.getElementById('n3').onclick = function() { tab('tab-withdraw', this); };
-document.getElementById('t1').onclick = function() { window.open('https://t.me'); this.disabled=true; this.innerText='✅'; c+=500; ui(); };
-document.getElementById('t2').onclick = function() { window.open('https://t.me'); this.disabled=true; this.innerText='✅'; c+=500; ui(); };
+document.getElementById('t1').onclick = function() { window.open('https://t.me'); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
+document.getElementById('t2').onclick = function() { window.open('https://t.me'); this.disabled=true; this.innerText='✅'; c+=5000; ui(); };
 document.getElementById('wBtn').onclick = () => {
-  if (c < 30000) return alert('Minimal yechish 30 000 tanga!');
+  if (c < 300000) return alert('Minimal yechish 300 000 tanga (3 000 so‘m)!');
   if (!document.getElementById('wal').value) return alert('Raqam kiriting!');
   alert('Arizangiz qabul qilindi!'); c = 0; ui();
 };
