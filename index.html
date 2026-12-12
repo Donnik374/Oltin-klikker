@@ -5,204 +5,159 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Oltin TapSwap</title>
 <script>
-const s1 = document.createElement('script');
-s1.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
-document.head.appendChild(s1);
-
-const s2 = document.createElement('script');
-s2.src = 'https://' + 'https://libtl.com';
-s2.setAttribute('data-zone', '12476861');
-s2.setAttribute('data-sdk', 'show_12476861');
-document.head.appendChild(s2);
+const s1=document.createElement('script');s1.src='https://'+'telegram.org/js/telegram-web-app.js';document.head.appendChild(s1);
+const s2=document.createElement('script');s2.src='https://'+'https://libtl.com;
 </script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
-body{background:radial-gradient(circle at top,#2b1d0e,#0d0d0d);color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}
-.top-bar{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;background:rgba(255,255,255,0.06);border-bottom:1px solid #333;font-size:13px}
-.rate-up{color:#00e676;font-weight:bold}
-.rate-down{color:#ff5252;font-weight:bold}
-.header{padding:12px;text-align:center}
-.league{display:inline-block;padding:4px 12px;border-radius:20px;background:rgba(255,215,0,0.15);color:#ffd700;font-size:12px;font-weight:bold;margin-bottom:5px}
-.balance{font-size:36px;font-weight:900;color:#fff;text-shadow:0 0 15px rgba(255,215,0,0.4)}
-.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
-.coin-btn{width:185px;height:185px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe57f,#ffb300,#e65100);border:8px solid #ffd54f;font-size:70px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 35px rgba(255,179,0,0.45);cursor:pointer;margin:0 auto;transition:transform 0.06s}
-.coin-btn:active{transform:scale(0.93)}
-.energy-box{width:100%;max-width:320px;margin-top:18px;text-align:center}
-.bar-bg{width:100%;height:12px;background:#222;border-radius:10px;overflow:hidden;margin-top:6px;border:1px solid #444}
-.bar-fill{height:100%;background:linear-gradient(90deg,#ff9100,#ffd700);width:100%}
-.ad-btn{margin-top:10px;padding:12px;background:linear-gradient(90deg,#2979ff,#00b0ff);color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:bold;width:100%;max-width:320px;cursor:pointer}
-.section{display:none;width:100%;max-width:360px}
-.section.active{display:block}
-.card{background:rgba(255,255,255,0.07);padding:12px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;border:1px solid #333}
-.card button{background:#00c853;color:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:bold;cursor:pointer}
-.nav{display:flex;background:#161616;border-top:1px solid #333}
-.nav button{flex:1;padding:12px 5px;background:none;border:none;color:#888;font-size:12px;font-weight:bold;cursor:pointer}
-.nav button.active{color:#ffd700;border-top:2px solid #ffd700}
-input{width:100%;padding:11px;margin:8px 0;border-radius:10px;border:1px solid #444;background:#1e1e1e;color:#fff;font-size:14px}
-.market-box{background:#1a1a1a;border:1px solid #ffd700;padding:12px;border-radius:12px;margin-bottom:12px;text-align:center}
+body{background:radial-gradient(circle at center,#2c1e38 0%,#120d1d 70%,#09070e 100%);color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.top-cards{display:flex;gap:8px;padding:10px 12px}
+.t-card{flex:1;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:bold}
+.bal-area{text-align:center;margin:8px 0}
+.bal-val{font-size:36px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:8px}
+.turbo-badge{background:linear-gradient(90deg,#ff3d00,#ff9100);padding:3px 10px;border-radius:12px;font-size:12px;font-weight:bold;display:none;margin-top:4px}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 15px;overflow-y:auto}
+.coin{width:200px;height:200px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe082,#ffb300 60%,#e65100 100%);border:8px solid #ffd54f;box-shadow:0 0 45px rgba(255,179,0,0.45),inset 0 0 15px rgba(255,255,255,0.5);display:flex;align-items:center;justify-content:center;font-size:75px;font-weight:900;color:#7f3b00;cursor:pointer;transition:transform 0.06s;margin:0 auto}
+.coin:active{transform:scale(0.93)}
+.coin.turbo{box-shadow:0 0 60px #ff3d00;border-color:#ff3d00}
+.en-row{width:100%;max-width:340px;display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-size:14px;font-weight:bold}
+.boost-pill{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);padding:6px 14px;border-radius:12px;color:#fff;font-weight:bold;cursor:pointer}
+.bar-bg{width:100%;max-width:340px;height:10px;background:rgba(255,255,255,0.1);border-radius:10px;overflow:hidden;margin-top:8px}
+.bar-fill{height:100%;background:linear-gradient(90deg,#ff9100,#ffd700);width:100%;transition:width 0.15s}
+.sec{display:none;width:100%;max-width:360px;height:100%;overflow-y:auto;padding-bottom:15px}
+.sec.active{display:block}
+.box{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.btn{background:linear-gradient(90deg,#ff9100,#ff6d00);color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:bold;font-size:12px;cursor:pointer}
+.btn:disabled{background:#444;color:#888}
+.nav{display:flex;gap:6px;padding:8px 10px;background:rgba(15,10,25,0.95);border-top:1px solid rgba(255,255,255,0.1)}
+.nav button{flex:1;background:rgba(255,255,255,0.05);border:1px solid transparent;border-radius:12px;padding:8px 2px;color:#aaa;font-size:11px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+.nav button.active{color:#ffd700;border-color:#ffd700;background:rgba(255,215,0,0.1)}
+input{width:100%;padding:11px;margin:8px 0;border-radius:10px;border:1px solid #444;background:rgba(0,0,0,0.4);color:#fff;font-size:14px}
 </style>
 </head>
 <body>
 
-<!-- YUQORI JONLI KURS PANELI -->
-<div class="top-bar">
-    <span>🏆 <b id="leagueName">Bronza</b></span>
-    <span id="liveRateBadge">📈 100k = 100 so‘m</span>
+<div class="top-cards">
+  <div class="t-card"><span>🏆 <span id="rankTxt">Bronza</span></span><span>›</span></div>
+  <div class="t-card"><span id="rateTxt">📈 100k = 100 so‘m</span></div>
 </div>
 
-<div class="header">
-    <div class="balance">🪙 <span id="bal">0</span></div>
+<div class="bal-area">
+  <div class="bal-val">🪙 <span id="bal">0</span></div>
+  <div class="turbo-badge" id="turboBadge">🔥 5X TURBO FAOL: <span id="turboSec">20</span>s</div>
 </div>
 
 <div class="main">
-    <!-- 1. TAP (KLIKER) -->
-    <div id="tab-click" class="section active" style="text-align:center">
-        <div class="coin-btn" id="coinBtn">⚡</div>
-        <div class="energy-box">
-            <div style="font-size:13px">🔋 Energiya: <b id="enTxt">500</b> / 500</div>
-            <div class="bar-bg"><div class="bar-fill" id="enBar"></div></div>
-        </div>
-        <button class="ad-btn" id="adBtn">🎬 Video ko‘rib +500 Energiya to‘ldirish</button>
-        <button class="ad-btn" style="background:linear-gradient(90deg,#ff6d00,#ff9100)" id="popBtn">🎁 Kunlik Bonus (+5 000 Tanga)</button>
+  <!-- 1. EARN (TAP) -->
+  <div id="tab-earn" class="sec active" style="text-align:center;display:flex;flex-direction:column;justify-content:center">
+    <div class="coin" id="coinBtn">T</div>
+    <div class="en-row">
+      <span>⚡ <span id="enTxt">500</span>/500</span>
+      <button class="boost-pill" id="quickTurboBtn">🔥 20s 5x Boost</button>
     </div>
+    <div class="bar-bg"><div class="bar-fill" id="enBar"></div></div>
+  </div>
 
-    <!-- 2. BOOST (KUCHAYTIRISH) -->
-    <div id="tab-boost" class="section">
-        <h3 style="margin-bottom:12px">🚀 Kuchaytirgichlar (Boost)</h3>
-        <div class="card">
-            <div><b>👆 Multitap (1 bosish = +<span id="tapPowerTxt">10</span>)</b><br><small style="color:#aaa">Keyingi daraja narxi: <span id="tapCostTxt">50000</span> 🪙</small></div>
-            <button id="buyTapBtn">Oshirish</button>
-        </div>
-        <div class="card">
-            <div><b>⚡ Tezkor Energiya</b><br><small style="color:#aaa">Reklama orqali 100% to‘ldirish</small></div>
-            <button style="background:#2979ff" id="boostAdBtn">Olish</button>
-        </div>
+  <!-- 2. TASKS (KUNLIK TOPSHIRIQLAR + REKLAMA) -->
+  <div id="tab-tasks" class="sec">
+    <h3 style="margin-bottom:10px">📋 Kunlik topshiriqlar</h3>
+    <div class="box">
+      <div><b>🎬 Kunlik reklama ko‘rish</b><br><small style="color:#ffd700">+10 000 🪙 (<span id="dailyAdCnt">0</span>/5)</small></div>
+      <button class="btn" id="dailyAdBtn">Ko‘rish</button>
     </div>
+    <h3 style="margin:12px 0 8px">📢 Homiy kanallar (+50 000 🪙)</h3>
+    <div class="box"><div>1-Homiy kanal</div><button class="btn" id="t1">Obuna</button></div>
+    <div class="box"><div>2-Homiy kanal</div><button class="btn" id="t2">Obuna</button></div>
+    <div class="box"><div>3-Homiy kanal</div><button class="btn" id="t3">Obuna</button></div>
+  </div>
 
-    <!-- 3. TOPSHIRIQLAR -->
-    <div id="tab-tasks" class="section">
-        <h3 style="margin-bottom:12px">📋 Missiyalar (+50 000 tanga)</h3>
-        <div class="card"><div>1-Homiy kanal</div><button id="t1">Bajarish</button></div>
-        <div class="card"><div>2-Homiy kanal</div><button id="t2">Bajarish</button></div>
-        <div class="card"><div>3-Homiy kanal</div><button id="t3">Bajarish</button></div>
+  <!-- 3. BOOST (KUCHAYTIRGICHLAR) -->
+  <div id="tab-boost" class="sec">
+    <h3 style="margin-bottom:10px">🔥 Kuchaytirgichlar</h3>
+    <div class="box">
+      <div><b>🚀 5x Turbo (20 soniya)</b><br><small style="color:#aaa">Reklama ko‘rib 5 baravar tez bosish</small></div>
+      <button class="btn" id="boostTurboBtn">Faollashtirish</button>
     </div>
+    <div class="box">
+      <div><b>🔋 Energiyani to‘ldirish</b><br><small style="color:#aaa">Reklama orqali +500 energiya</small></div>
+      <button class="btn" id="boostEnBtn">To‘ldirish</button>
+    </div>
+    <div class="box">
+      <div><b>👆 Multitap (+<span id="tpTxt">10</span>/bosish)</b><br><small style="color:#ffd700">Narxi: <span id="tcTxt">50000</span> 🪙</small></div>
+      <button class="btn" id="buyTpBtn">Oshirish</button>
+    </div>
+  </div>
 
-    <!-- 4. BIRJA VA PUL YECHISH -->
-    <div id="tab-withdraw" class="section">
-        <div class="market-box">
-            <div style="font-size:12px;color:#aaa">Joriy birja kursi (har soatda o‘zgaradi):</div>
-            <div style="font-size:20px;font-weight:bold;color:#ffd700;margin:4px 0" id="marketRateBig">100 000 tanga = 100 so‘m</div>
-            <div style="font-size:13px;color:#00e676">Sizning balansingiz: <b id="balSom">0</b> so‘m</div>
-        </div>
-        <p style="font-size:12px;color:#aaa;margin-bottom:6px">Minimal yechish: 3 000 so‘m (Karta yoki Paynet)</p>
-        <input type="text" id="wal" placeholder="Karta yoki telefon raqamingiz">
-        <button class="ad-btn" style="background:#00c853" id="wBtn">💸 Hozirgi kursda yechish</button>
-        <div style="text-align:center;margin-top:12px;font-size:12px;color:#888">To‘lov cheklari: <b style="color:#ffd700">@oltin_klikker</b></div>
+  <!-- 4. SKILLS (KARTALAR) -->
+  <div id="tab-skills" class="sec">
+    <h3 style="margin-bottom:10px">🤖 Skills (Daraja oshirish)</h3>
+    <div class="box">
+      <div><b>⛏️ Oltin shaxta (Lvl <span id="s1Lvl">0</span>)</b><br><small style="color:#aaa">Reyting ochkosi beradi • <span id="s1Cost">100000</span> 🪙</small></div>
+      <button class="btn" id="s1Btn">Ochish</button>
     </div>
+    <div class="box">
+      <div><b>🏦 Tanga banki (Lvl <span id="s2Lvl">0</span>)</b><br><small style="color:#aaa">Reyting ochkosi beradi • <span id="s2Cost">250000</span> 🪙</small></div>
+      <button class="btn" id="s2Btn">Ochish</button>
+    </div>
+  </div>
+
+  <!-- 5. CASHIER (BIRJA VA YECHISH) -->
+  <div id="tab-cashier" class="sec">
+    <div class="box" style="flex-direction:column;text-align:center;border-color:#ffd700">
+      <div style="font-size:12px;color:#aaa">Joriy birja kursi:</div>
+      <div style="font-size:18px;font-weight:bold;color:#ffd700;margin:4px 0" id="bigRate">100 000 🪙 = 100 so‘m</div>
+      <div style="font-size:13px;color:#00e676">Balansingiz: <b id="somBal">0</b> so‘m</div>
+    </div>
+    <p style="font-size:12px;color:#aaa;margin-bottom:6px">Minimal yechish: 3 000 so‘m</p>
+    <input type="text" id="wal" placeholder="Karta yoki telefon raqamingiz">
+    <button class="btn" style="width:100%;padding:12px;background:#00c853;font-size:14px" id="wBtn">💸 Pul yechish</button>
+    <div style="text-align:center;margin-top:12px;font-size:12px;color:#888">To‘lovlar kanali: <b style="color:#ffd700">@oltin_klikker</b></div>
+  </div>
 </div>
 
 <div class="nav">
-    <button class="active" id="n1">🪙 Tap</button>
-    <button id="n2">🚀 Boost</button>
-    <button id="n3">📋 Task</button>
-    <button id="n4">💱 Birja</button>
+  <button class="active" data-t="tab-earn"><span>🪙</span>Earn</button>
+  <button data-t="tab-tasks"><span>☑️</span>Tasks</button>
+  <button data-t="tab-boost"><span>🔥</span>Boost</button>
+  <button data-t="tab-skills"><span>🤖</span>Skills</button>
+  <button data-t="tab-cashier"><span>💰</span>Cashier</button>
 </div>
 
 <script>
-const SCRIPT_URL = 'SHU_YERGA_GOOGLE_SCRIPT_HAVOLASI';
-const HOMIY_1 = 'oltin_klikker';
-const HOMIY_2 = 'oltin_klikker';
-const HOMIY_3 = 'oltin_klikker';
+const SCRIPT_URL='SHU_YERGA_GOOGLE_SCRIPT_HAVOLASI';
+const RANKS=[
+  [0,'Bronza'],[100000,'Kumush'],[300000,'Oltin'],[700000,'Platina'],
+  [1500000,'Olmos'],[3000000,'Afsonaviy'],[5000000,'👑 ClickMaster']
+];
+let c=+(localStorage.getItem('c')||0), e=+(localStorage.getItem('e')??500), tp=+(localStorage.getItem('tp')||10), tc=+(localStorage.getItem('tc')||50000);
+let s1=+(localStorage.getItem('s1')||0), s2=+(localStorage.getItem('s2')||0), dAd=+(localStorage.getItem('dAd')||0);
+let turboMult=1, turboTimer=null;
 
-function openTgChannel(username) {
-    const url = 'https://' + 't.me/' + username;
-    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
-        window.Telegram.WebApp.openTelegramLink(url);
-    } else {
-        window.open(url, '_blank');
-    }
+function getRate(){
+  const h=Math.floor(Date.now()/3600000), arr=[85,100,115,125,95,110,80,120];
+  return arr[h%arr.length];
 }
 
-// Soatiga o'zgarib turadigan xavfsiz kurs (100 000 tanga = 80 so'mdan 125 so'mgacha)
-function getCurrentRate() {
-    const hourSeed = Math.floor(Date.now() / (1000 * 60 * 60));
-    const rates =;
-    const current = rates[hourSeed % rates.length];
-    const prev = rates[(hourSeed - 1 + rates.length) % rates.length];
-    return { current, isUp: current >= prev };
+function ui(){
+  const r=getRate();
+  document.getElementById('bal').innerText=c.toLocaleString();
+  document.getElementById('enTxt').innerText=e;
+  document.getElementById('enBar').style.width=(e/5)+'%';
+  document.getElementById('tpTxt').innerText=tp;
+  document.getElementById('tcTxt').innerText=tc.toLocaleString();
+  document.getElementById('s1Lvl').innerText=s1;
+  document.getElementById('s1Cost').innerText=((s1+1)*100000).toLocaleString();
+  document.getElementById('s2Lvl').innerText=s2;
+  document.getElementById('s2Cost').innerText=((s2+1)*250000).toLocaleString();
+  document.getElementById('dailyAdCnt').innerText=dAd;
+  if(dAd>=5) document.getElementById('dailyAdBtn').disabled=true;
+  document.getElementById('rateTxt').innerText='📈 100k = '+r+' so‘m';
+  document.getElementById('bigRate').innerText='100 000 🪙 = '+r+' so‘m';
+  document.getElementById('somBal').innerText=Math.floor((c/100000)*r).toLocaleString();
+  let rk='Bronza'; for(let i=0;i<RANKS.length;i++) if(c>=RANKS[i][0]) rk=RANKS[i][1];
+  document.getElementById('rankTxt').innerText=rk;
+  localStorage.setItem('c',c); localStorage.setItem('e',e); localStorage.setItem('tp',tp); localStorage.setItem('tc',tc);
+  localStorage.setItem('s1',s1); localStorage.setItem('s2',s2); localStorage.setItem('dAd',dAd);
 }
 
-let c = +(localStorage.getItem('c') || 0);
-let e = +(localStorage.getItem('e') ?? 500);
-let tapPower = +(localStorage.getItem('tp') || 10);
-let tapCost = +(localStorage.getItem('tc') || 50000);
-
-const ui = () => {
-    const rate = getCurrentRate();
-    const somValue = Math.floor((c / 100000) * rate.current);
-    
-    document.getElementById('bal').innerText = c.toLocaleString();
-    document.getElementById('enTxt').innerText = e;
-    document.getElementById('enBar').style.width = (e / 5) + '%';
-    document.getElementById('tapPowerTxt').innerText = tapPower;
-    document.getElementById('tapCostTxt').innerText = tapCost.toLocaleString();
-    document.getElementById('balSom').innerText = somValue.toLocaleString();
-    
-    const badge = document.getElementById('liveRateBadge');
-    badge.innerText = (rate.isUp ? '📈 ' : '📉 ') + `100k = ${rate.current} so‘m`;
-    badge.className = rate.isUp ? 'rate-up' : 'rate-down';
-    document.getElementById('marketRateBig').innerText = `100 000 tanga = ${rate.current} so‘m`;
-
-    // Liga darajasi
-    let league = 'Bronza';
-    if (c >= 2000000) league = '💎 Olmos';
-    else if (c >= 500000) league = '🥇 Oltin';
-    else if (c >= 100000) league = '🥈 Kumush';
-    document.getElementById('leagueName').innerText = league;
-
-    localStorage.setItem('c', c);
-    localStorage.setItem('e', e);
-    localStorage.setItem('tp', tapPower);
-    localStorage.setItem('tc', tapCost);
-};
-
-document.getElementById('coinBtn').onclick = () => {
-    if (e > 0) {
-        c += tapPower;
-        e -= 1;
-        if (window.Telegram?.WebApp?.HapticFeedback) window.Telegram.WebApp.HapticFeedback.impactOccurred('light');
-        ui();
-    } else {
-        alert('🔋 Energiya tugadi! Video ko‘rib hoziroq +500 Energiya to‘ldiring!');
-    }
-};
-
-document.getElementById('buyTapBtn').onclick = () => {
-    if (c < tapCost) return alert('Tanga yetarli emas!');
-    c -= tapCost;
-    tapPower += 10;
-    tapCost = Math.floor(tapCost * 2.2);
-    ui();
-    alert('🎉 Multitap kuchi oshirildi!');
-};
-
-const showRewarded = () => {
-    if (typeof show_12476861 === 'function') {
-        show_12476861().then(() => { e = 500; ui(); alert('⚡ +500 Energiya to‘ldirildi!'); }).catch(() => {});
-    }
-};
-document.getElementById('adBtn').onclick = showRewarded;
-document.getElementById('boostAdBtn').onclick = showRewarded;
-
-document.getElementById('popBtn').onclick = () => {
-    if (typeof show_12476861 === 'function') {
-        show_12476861('pop').then(() => { c += 5000; ui(); alert('🎁 +5 000 tanga qo‘shildi!'); }).catch(() => {});
-    }
-};
-
-setTimeout(() => {
-    if (typeof show_12476861 === 'function') {
-        show_12476861({ type: 'inApp', inAppSettings: { frequency: 2, capping: 0.1, interval: 30, timeout: 5, everyPage: false } });
-    }
-}, 4000);
-
+// Pastki 5 ta bo'limni almashtirish
