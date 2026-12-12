@@ -4,111 +4,66 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Oltin TapSwap</title>
-<script>
-const s1=document.createElement('script');s1.src='https://'+'telegram.org/js/telegram-web-app.js';document.head.appendChild(s1);
-const s2=document.createElement('script');s2.src='https://'+'https://libtl.com;
-</script>
+<script src="https://telegram.org"></script>
+<script src="https://libtl.com" data-zone="12476861" data-sdk="show_12476861"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif;user-select:none}
-body{background:radial-gradient(circle,#2c1e38,#120d1d,#09070e);color:#fff;display:flex;flex-direction:column;height:100vh;overflow:hidden}
-.top{display:flex;gap:8px;padding:10px 12px}
-.card{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px;font-size:12px;font-weight:700;text-align:center}
-.bal-box{text-align:center;margin:6px 0}
-.bal{font-size:34px;font-weight:900}
-.t-badge{background:linear-gradient(90deg,#ff3d00,#ff9100);padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;display:none;margin-top:4px}
-.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 15px;overflow-y:auto}
-.coin{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffe082,#ffb300 60%,#e65100);border:8px solid #ffd54f;box-shadow:0 0 40px rgba(255,179,0,.45);display:flex;align-items:center;justify-content:center;font-size:75px;font-weight:900;color:#7f3b00;cursor:pointer;margin:0 auto}
-.coin:active{transform:scale(.93)}
-.coin.turbo{box-shadow:0 0 60px #ff3d00;border-color:#ff3d00}
-.en-row{width:100%;max-width:340px;display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px;font-weight:700}
-.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:7px 14px;border-radius:12px;color:#fff;font-weight:700;cursor:pointer}
-.bar-bg{width:100%;max-width:340px;height:10px;background:rgba(255,255,255,.1);border-radius:10px;overflow:hidden;margin-top:8px}
-.bar-fill{height:100%;background:linear-gradient(90deg,#ff9100,#ffd700);width:100%}
-.sec{display:none;width:100%;max-width:360px;height:100%;overflow-y:auto;padding-bottom:10px}
-.sec.active{display:block}
-.box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.btn{background:linear-gradient(90deg,#ff9100,#ff6d00);color:#fff;border:none;padding:8px 14px;border-radius:10px;font-weight:700;font-size:12px;cursor:pointer}
-.btn:disabled{background:#444;color:#888}
-.nav{display:flex;gap:5px;padding:8px;background:rgba(15,10,25,.95);border-top:1px solid rgba(255,255,255,.1)}
-.nav button{flex:1;background:rgba(255,255,255,.05);border:1px solid transparent;border-radius:12px;padding:8px 2px;color:#aaa;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-.nav button.active{color:#ffd700;border-color:#ffd700;background:rgba(255,215,0,.1)}
-input{width:100%;padding:11px;margin:8px 0;border-radius:10px;border:1px solid #444;background:rgba(0,0,0,.4);color:#fff;font-size:14px}
+body{background:#120d1d;color:#fff;display:flex;flex-direction:column;height:100vh;text-align:center}
+.top{display:flex;justify-content:space-around;padding:12px;background:#1e162e;font-weight:bold;font-size:14px}
+.bal{font-size:36px;font-weight:900;color:#ffd700;margin:15px 0}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:15px}
+.coin{width:180px;height:180px;border-radius:50%;background:radial-gradient(#ffe082,#ff8f00);border:8px solid #ffd54f;font-size:70px;display:flex;align-items:center;justify-content:center;color:#5c2b00;font-weight:900;cursor:pointer}
+.coin:active{transform:scale(0.92)}
+.btn{margin-top:12px;padding:12px;width:90%;max-width:300px;border:none;border-radius:12px;background:#ff6d00;color:#fff;font-weight:bold;font-size:14px;cursor:pointer}
+.sec{display:none;width:100%;max-width:340px}.sec.on{display:block}
+.nav{display:flex;background:#1e162e;border-top:1px solid #333}
+.nav button{flex:1;padding:14px;background:none;border:none;color:#aaa;font-weight:bold}
+.nav button.on{color:#ffd700;border-top:2px solid #ffd700}
 </style>
 </head>
 <body>
-<div class="top">
-  <div class="card">🏆 <span id="rk">Bronza</span></div>
-  <div class="card" style="color:#00e676">⏳ Listing: <span id="tm">29k 14s</span></div>
-</div>
-<div class="bal-box">
-  <div class="bal">🪙 <span id="bal">0</span></div>
-  <div class="t-badge" id="tb">🔥 5X TURBO: <span id="ts">20</span>s</div>
-</div>
+<div class="top"><span>🏆 <b id="rk">Bronza</b></span><span>⚡ <b id="en">500</b>/500</span></div>
+<div class="bal">🪙 <span id="bal">0</span></div>
 <div class="main">
-  <div id="t-earn" class="sec active" style="text-align:center;display:flex;flex-direction:column;justify-content:center">
+  <div id="p1" class="sec on">
     <div class="coin" id="coin">T</div>
-    <div class="en-row"><span>⚡ <span id="en">500</span>/500</span><button class="pill" id="qt">🔥 20s 5x Boost</button></div>
-    <div class="bar-bg"><div class="bar-fill" id="eb"></div></div>
+    <button class="btn" id="b5x">🔥 20s 5x Boost (Reklama)</button>
+    <button class="btn" style="background:#2979ff" id="ben">🔋 +500 Energiya (Reklama)</button>
   </div>
-  <div id="t-task" class="sec">
-    <h3 style="margin-bottom:10px">📋 Kunlik topshiriqlar</h3>
-    <div class="box"><div><b>🎬 Reklama ko‘rish</b><br><small style="color:#ffd700">+15 000 🪙 (<span id="da">0</span>/5)</small></div><button class="btn" id="dab">Ko‘rish</button></div>
-    <h3 style="margin:12px 0 8px">📢 Homiy kanallar (+50 000 🪙)</h3>
-    <div class="box"><div>1-Homiy kanal</div><button class="btn" id="c1">Obuna</button></div>
-    <div class="box"><div>2-Homiy kanal</div><button class="btn" id="c2">Obuna</button></div>
-    <div class="box"><div>3-Homiy kanal</div><button class="btn" id="c3">Obuna</button></div>
+  <div id="p2" class="sec">
+    <h3>📋 Topshiriqlar</h3>
+    <button class="btn" id="dad">🎬 Kunlik reklama (+15 000 🪙)</button>
+    <button class="btn" style="background:#00c853" id="ch1">📢 Kanalga obuna (+50 000 🪙)</button>
   </div>
-  <div id="t-boost" class="sec">
-    <h3 style="margin-bottom:10px">🔥 Kuchaytirgichlar</h3>
-    <div class="box"><div><b>🚀 5x Turbo (20s)</b><br><small style="color:#aaa">Reklama ko‘rib 5x tez bosish</small></div><button class="btn" id="bt">Faollashtirish</button></div>
-    <div class="box"><div><b>🔋 Energiya to‘ldirish</b><br><small style="color:#aaa">Reklama orqali +500 energiya</small></div><button class="btn" id="be">To‘ldirish</button></div>
-    <div class="box"><div><b>👆 Multitap (+<span id="tp">10</span>/tap)</b><br><small style="color:#ffd700">Narxi: <span id="tc">50000</span> 🪙</small></div><button class="btn" id="bp">Oshirish</button></div>
-  </div>
-  <div id="t-skill" class="sec">
-    <h3 style="margin-bottom:10px">🤖 Skills (Daraja oshirish)</h3>
-    <div class="box"><div><b>⛏️ Oltin shaxta (Lvl <span id="s1">0</span>)</b><br><small style="color:#aaa"><span id="s1c">100000</span> 🪙</small></div><button class="btn" id="s1b">Ochish</button></div>
-    <div class="box"><div><b>🏦 Tanga banki (Lvl <span id="s2">0</span>)</b><br><small style="color:#aaa"><span id="s2c">250000</span> 🪙</small></div><button class="btn" id="s2b">Ochish</button></div>
-  </div>
-  <div id="t-air" class="sec">
-    <div class="box" style="flex-direction:column;text-align:center;border-color:#ffd700">
-      <div style="font-size:16px;font-weight:700;color:#ffd700">💎 1-Mavsum Listing (Airdrop)</div>
-      <p style="font-size:12px;color:#ccc;margin-top:6px;line-height:1.4">Taqsimot kunida <b>Oltin</b> va undan yuqori ligadagi barcha faol o‘yinchilarga tangalari hisobidan pul mukofotlari tarqatiladi!</p>
-    </div>
-    <p style="font-size:12px;color:#aaa;margin-bottom:6px">Hamyon yoki karta raqamingizni oldindan bog‘lang:</p>
-    <input type="text" id="wal" placeholder="Karta yoki telefon raqamingiz">
-    <button class="btn" style="width:100%;padding:12px;background:#00c853;font-size:14px" id="wb">✅ Hamyonni saqlash</button>
-    <div style="text-align:center;margin-top:12px;font-size:12px;color:#888">Rasmiy kanal: <b style="color:#ffd700">@oltin_klikker</b></div>
+  <div id="p3" class="sec">
+    <h3>💎 Listing (Airdrop)</h3>
+    <p style="margin:12px 0;font-size:13px;color:#ccc">Oltin va ClickMaster darajasiga chiqqanlarga Listing kunida mukofot beriladi!</p>
+    <p style="color:#ffd700;font-weight:bold">Kanal: @oltin_klikker</p>
   </div>
 </div>
-<div class="nav">
-  <button class="active" data-t="t-earn"><span>🪙</span>Earn</button>
-  <button data-t="t-task"><span>☑️</span>Tasks</button>
-  <button data-t="t-boost"><span>🔥</span>Boost</button>
-  <button data-t="t-skill"><span>🤖</span>Skills</button>
-  <button data-t="t-air"><span>💎</span>Listing</button>
-</div>
+<div class="nav"><button class="on" onclick="go('p1',this)">🪙 Tap</button><button onclick="go('p2',this)">☑️ Task</button><button onclick="go('p3',this)">💎 Listing</button></div>
 <script>
-const R=[[0,'Bronza'],[100000,'Kumush'],[300000,'Oltin'],[700000,'Platina'],[1500000,'Olmos'],[3000000,'Afsonaviy'],[5000000,'👑 ClickMaster']];
-let c=+(localStorage.getItem('c')||0),e=+(localStorage.getItem('e')??500),tp=+(localStorage.getItem('tp')||10),tc=+(localStorage.getItem('tc')||50000),s1=+(localStorage.getItem('s1')||0),s2=+(localStorage.getItem('s2')||0),da=+(localStorage.getItem('da')||0),tm=1,tt=null;
-const $=id=>document.getElementById(id);
+let c=+(localStorage.getItem('c')||0),e=+(localStorage.getItem('e')??500),m=1;
+const R=[[0,'Bronza'],[100000,'Kumush'],[300000,'Oltin'],[1000000,'Olmos'],[5000000,'👑 ClickMaster']];
 function ui(){
-  $('bal').innerText=c.toLocaleString();$('en').innerText=e;$('eb').style.width=(e/5)+'%';
-  $('tp').innerText=tp;$('tc').innerText=tc.toLocaleString();$('s1').innerText=s1;$('s1c').innerText=((s1+1)*100000).toLocaleString();
-  $('s2').innerText=s2;$('s2c').innerText=((s2+1)*250000).toLocaleString();$('da').innerText=da;if(da>=5)$('dab').disabled=true;
-  let rk='Bronza';for(let i=0;i<R.length;i++)if(c>=R[i][0])rk=R[i][1];$('rk').innerText=rk;
-  localStorage.setItem('c',c);localStorage.setItem('e',e);localStorage.setItem('tp',tp);localStorage.setItem('tc',tc);localStorage.setItem('s1',s1);localStorage.setItem('s2',s2);localStorage.setItem('da',da);
+  document.getElementById('bal').innerText=c.toLocaleString();
+  document.getElementById('en').innerText=e;
+  let r='Bronza';for(let x of R)if(c>=x[0])r=x[1];
+  document.getElementById('rk').innerText=r;
+  localStorage.setItem('c',c);localStorage.setItem('e',e);
 }
-document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('.sec').forEach(s=>{s.classList.remove('active');s.style.display='none';});
-  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
-  const g=$(b.getAttribute('data-t'));g.classList.add('active');g.style.display=b.getAttribute('data-t')==='t-earn'?'flex':'block';b.classList.add('active');
-});
-$('coin').onclick=()=>{if(e>0){c+=(tp*tm);e--;ui();}else alert('⚡ Energiya tugadi! Boost bo‘limidan reklama ko‘rib to‘ldiring.');};
-function ad(cb){if(typeof show_12476861==='function')show_12476861().then(cb).catch(()=>alert('Reklama yuklanmadi.'));else alert('Reklama tayyorlanmoqda, 3 soniya kuting.');}
-function turbo(){ad(()=>{tm=5;let s=20;$('coin').classList.add('turbo');$('tb').style.display='inline-block';$('ts').innerText=s;clearInterval(tt);tt=setInterval(()=>{s--;$('ts').innerText=s;if(s<=0){clearInterval(tt);tm=1;$('coin').classList.remove('turbo');$('tb').style.display='none';}},1000);});}
-$('qt').onclick=turbo;$('bt').onclick=turbo;
-$('be').onclick=()=>ad(()=>{e=500;ui();alert('🔋 +500 Energiya to‘ldirildi!');});
-$('dab').onclick=()=>{if(da<5)ad(()=>{da++;c+=15000;ui();alert('🎬 +15 000 tanga!');});};
-$('bp').onclick=()=>{if(c<tc)return alert('Tanga yetarli emas!');c-=tc;tp+=10;tc=Math.floor(tc*2.2);ui();};
-$('s1b').onclick=()=>{let k=(s1+1)*100000;if(c<k)return alert('Tanga yetarli emas!');c-=k;s1++;ui();};
-$('s2b').onclick=()=>{let k=(s2+1)*250000;if(c<k)return alert('Tanga yetarli emas!');c-=k;s2++;ui();};
+function go(id,b){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));
+  document.getElementById(id).classList.add('on');b.classList.add('on');
+}
+function ad(f){if(typeof show_12476861==='function')show_12476861().then(f);else alert('Reklama yuklanmoqda...');}
+document.getElementById('coin').onclick=()=>{if(e>0){c+=10*m;e--;ui();}else alert('Energiya tugadi!');};
+document.getElementById('b5x').onclick=()=>ad(()=>{m=5;alert('20 soniya 5x Boost yoqildi!');setTimeout(()=>{m=1;alert('5x Boost tugadi.');},20000);});
+document.getElementById('ben').onclick=()=>ad(()=>{e=500;ui();alert('+500 Energiya!');});
+document.getElementById('dad').onclick=()=>ad(()=>{c+=15000;ui();alert('+15 000 tanga!');});
+document.getElementById('ch1').onclick=function(){window.open('https://t.me');this.disabled=true;c+=50000;ui();};
+ui();
+</script>
+</body>
+</html>
